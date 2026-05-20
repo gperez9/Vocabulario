@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vocabulario</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Español · Inglés</p>
+        <h1>Vocabulario</h1>
+      </div>
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" type="button" data-view="manage">Gestionar vocabulario</button>
+        <button class="tab" type="button" data-view="play">Jugar</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="view active" id="manage-view" aria-labelledby="manage-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="manage-title">Gestionar vocabulario</h2>
+            <p id="entry-count">0 entradas guardadas</p>
+          </div>
+        </div>
+
+        <form class="entry-form" id="entry-form" autocomplete="off">
+          <label>
+            Español
+            <input id="spanish-input" name="spanish" type="text" maxlength="80" required>
+          </label>
+          <label>
+            Inglés
+            <input id="english-input" name="english" type="text" maxlength="80" required>
+          </label>
+          <button class="primary" type="submit" id="save-entry">Añadir</button>
+          <button class="ghost hidden" type="button" id="cancel-edit">Cancelar</button>
+        </form>
+
+        <div class="toolbar">
+          <label class="search-label">
+            Buscar
+            <input id="search-input" type="search" placeholder="Filtra por español o inglés">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Español</th>
+                <th>Inglés</th>
+                <th class="actions-col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="vocabulary-table"></tbody>
+          </table>
+          <p class="empty-state hidden" id="empty-vocabulary">Añade tu primera palabra o frase corta.</p>
+        </div>
+      </section>
+
+      <section class="view" id="play-view" aria-labelledby="play-title">
+        <div class="section-heading game-heading">
+          <div>
+            <h2 id="play-title">Jugar</h2>
+            <p id="game-status">Prepara una partida de 20 entradas.</p>
+          </div>
+          <button class="primary" type="button" id="start-game">Nueva partida</button>
+        </div>
+
+        <div class="game-setup" id="game-setup">
+          <p>La partida usa 20 entradas aleatorias del vocabulario guardado.</p>
+          <p class="warning hidden" id="not-enough-warning">Necesitas al menos 20 entradas para jugar.</p>
+        </div>
+
+        <form class="quiz hidden" id="quiz-form">
+          <ol id="quiz-list"></ol>
+          <button class="primary submit-score" type="submit">Terminar y corregir</button>
+        </form>
+
+        <div class="result hidden" id="result">
+          <p class="score" id="score-text"></p>
+          <p id="score-detail"></p>
+          <button class="secondary" type="button" id="review-answers">Ver respuestas</button>
+        </div>
+
+        <div class="answers hidden" id="answers"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
